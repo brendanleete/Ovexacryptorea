@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OVEX — DEMO PLATFORM — Demo disclaimer</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+   :root{--bg:#e6f7ff;--panel:#ffffff;--muted:#475569;--accent:#06b6d4;--glass:rgba(6,182,212,0.06);--success:#10b981}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Arial}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#e6f7ff 0%, #ffffff 60%);color:#072038}
+    .app{display:grid;grid-template-columns:320px 1fr;gap:18px;padding:24px;height:100vh}
+    .sidebar{background:var(--panel);padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#f43f5e);display:flex;align-items:center;justify-content:center;font-weight:800}
+    .logo span{font-size:18px}
+    .nav{margin-top:18px}
+    .nav button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+    .nav button.active{background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);color:#fff}
+    .main{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 30px rgba(2,6,23,0.5);overflow:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .search{flex:1;margin-left:12px}
+    .card{background:var(--glass);padding:16px;border-radius:12px}
+    .balance{display:flex;gap:18px;align-items:center}
+    .big{font-size:28px;font-weight:800}
+    .small{color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .markets{margin-top:18px;display:grid;grid-template-columns:1fr 380px;gap:18px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;text-align:left}
+    thead th{color:var(--muted);font-size:12px}
+    tbody tr{border-top:1px solid rgba(255,255,255,0.03)}
+    .positive{color:#10b981}
+    .negative{color:#ef4444}
+    .mini-panel{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:12px;border-radius:10px}
+    .qr{width:120px;height:120px;background:#fff;border-radius:8px;padding:8px}
+    .addr{font-family:monospace;background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;font-size:12px}
+    .tx-list{max-height:220px;overflow:auto}
+    footer{margin-top:18px;color:var(--muted);font-size:12px}
+    .pill{display:inline-block;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:12px}
+    @media(max-width:900px){.app{grid-template-columns:1fr} .sidebar{display:none}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"><span>OV</span></div>
+        <div>
+          <div style="font-weight:800;font-size:16px">OVEX</div>
+          <div class="small">Virtual Exchange Simulator</div>
+        </div>
+      </div>
+
+      <div class="nav" style="margin-top:18px">
+        <button class="active">Dashboard</button>
+        <button>Markets</button>
+        <button>Wallets</button>
+        <button>Trade</button>
+        <button>History</button>
+        <button>Settings</button>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="mini-panel">
+          <div class="small">Account</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div>
+              <div style="font-weight:700">Demo User</div>
+              <div class="small">ID: OVX-1001</div>
+            </div>
+            <div style="text-align:right">
+              <div class="small">KYC: <span class="pill">Not required</span></div>
+              <div class="small">Status: <span class="pill">Simulator</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        OVEX Simulator • Contact: +254714833011
+      </footer>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h1 style="margin:0;font-size:20px">OVEX Dashboard</h1>
+          <div class="small">Live-ish demo — prices pulled for presentation</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="small">Network: <span class="pill">OVEX-SIM</span></div>
+          <button class="btn ghost" id="btnSettings">Settings</button>
+          <button class="btn primary" id="btnDeposit">Deposit</button>
+        </div>
+      </div>
+
+      <section style="margin-top:18px;display:grid;grid-template-columns:1fr 380px;gap:18px">
+        <div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="small">Available Balance (USD)</div>
+                <div class="big" id="usdBalance">$6,361.96</div>
+                <div class="small" id="kesBalance">KES 821,965.23</div>
+              </div>
+              <div style="text-align:right">
+                <div class="small">Visible</div>
+                <div style="margin-top:8px">
+                  <button class="btn ghost" id="toggleVisibility">Hide</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:10px">
+              <button class="btn primary" id="btnSend">Send</button>
+              <button class="btn ghost" id="btnReceive">Receive</button>
+              <button class="btn ghost" id="btnBuy">Buy Crypto</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="small">Quick Trade</div>
+                <div style="font-weight:700">BTC / USD</div>
+              </div>
+              <div style="text-align:right">
+                <div class="small">Market Price</div>
+                <div id="btcPrice" style="font-weight:800">$107,997.00</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <input id="tradeAmount" placeholder="USD amount" style="flex:1;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02)" />
+              <button class="btn primary" id="btnTrade">Place Demo Order</button>
+            </div>
+            <div class="small" style="margin-top:10px">Note: Orders here are simulated. No real funds move.</div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="small">Recent Activity</div>
+              <div class="small">Today</div>
+            </div>
+            <div class="tx-list" id="txList" style="margin-top:12px">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="mini-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="small">Receive (USDT - TRC20)</div>
+              <div class="small">Network (sim)</div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:12px;align-items:center">
+              <div>
+                <div class="qr" id="qrUSDT"></div>
+              </div>
+              <div style="flex:1">
+                <div class="small">Address</div>
+                <div class="addr" id="addrUSDT">TRXf1Xg3YbGeneratedAddress0x9a3f...c4</div>
+                <div style="margin-top:8px;display:flex;gap:8px">
+                  <button class="btn ghost" onclick="copyAddr('addrUSDT')">Copy</button>
+                  <button class="btn ghost" onclick="showSendModal('USDT','TRC20')">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-panel" style="margin-top:12px">
+            <div class="small">Wallet Snapshot</div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px">
+              <div>
+                <div class="small">Total (USD)</div>
+                <div style="font-weight:700">$6,361.96</div>
+              </div>
+              <div style="text-align:right">
+                <div class="small">Net Change (24h)</div>
+                <div class="positive">+1.2%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-panel" style="margin-top:12px">
+            <div class="small">Quick Links</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <button class="btn ghost" onclick="openWallet('BTC')">My BTC</button>
+              <button class="btn ghost" onclick="openWallet('ETH')">My ETH</button>
+              <button class="btn ghost" onclick="openWallet('USDT')">My USDT</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section style="margin-top:18px" class="markets">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Markets</div>
+              <div style="font-weight:800">Top Markets</div>
+            </div>
+            <div class="small">Prices updated from public sources</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <table>
+              <thead>
+                <tr><th>Pair</th><th>Price (USD)</th><th>24h</th><th>Convert (KES)</th></tr>
+              </thead>
+              <tbody id="marketsTable">
+                <!-- populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Deposit / Withdraw (Simulated)</div>
+              <div style="font-weight:700">Generate Address</div>
+            </div>
+            <div></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small">Choose network</div>
+            <select id="networks" style="width:100%;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02)">
+              <option>TRC20 (fast)</option>
+              <option>ERC20 (standard)</option>
+              <option>BEP20 (cheap)</option>
+              <option>SOL (native)</option>
+            </select>
+
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <input id="newAddrName" placeholder="Label (e.g. My Withdraw Wallet)" style="flex:1;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.02)" />
+              <button class="btn primary" onclick="generateAddress()">Generate</button>
+            </div>
+
+            <div id="generatedList" style="margin-top:12px"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <footer>
+        <div class="small">OVEX • This page is a simulator. Title contains demo disclaimer as requested.</div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // --- injected live-ish rates (sourced externally) ---
+    const USD_TO_KES = 129.2; // source: Wise/XE snapshots
+    const USER_USD_BALANCE = 6361.96;
+    const markets = [
+      {pair:'BTC / USD', symbol:'BTC', price:107997.00, change:'-2.6%'},
+      {pair:'ETH / USD', symbol:'ETH', price:3846.87, change:'-3.3%'},
+      {pair:'USDT / USD', symbol:'USDT', price:1.00, change:'0.0%'},
+      {pair:'BNB / USD', symbol:'BNB', price:1068.27, change:'-1.7%'},
+      {pair:'SOL / USD', symbol:'SOL', price:183.32, change:'-3.5%'},
+      {pair:'XRP / USD', symbol:'XRP', price:2.39, change:'-2.5%'},
+      {pair:'ADA / USD', symbol:'ADA', price:0.6308, change:'-4.3%'},
+      {pair:'DOGE / USD', symbol:'DOGE', price:0.1917, change:'-4.4%'},
+      {pair:'MATIC / USD', symbol:'MATIC', price:0.1926, change:'-3.9%'},
+      {pair:'DOT / USD', symbol:'DOT', price:3.00, change:'-1.1%'}
+    ];
+
+    // populate balances
+    document.getElementById('kesBalance').textContent = 'KES ' + (USER_USD_BALANCE * USD_TO_KES).toLocaleString(undefined,{maximumFractionDigits:2});
+    document.getElementById('usdBalance').textContent = '$' + USER_USD_BALANCE.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+    document.getElementById('btcPrice').textContent = '$' + markets[0].price.toLocaleString();
+
+    // markets table
+    const marketsTbody = document.getElementById('marketsTable');
+    markets.forEach(m=>{
+      const tr = document.createElement('tr');
+      const priceStr = '$' + Number(m.price).toLocaleString(undefined,{maximumFractionDigits:6});
+      const kesStr = 'KES ' + (m.price * USD_TO_KES).toLocaleString(undefined,{maximumFractionDigits:2});
+      tr.innerHTML = `<td style="font-weight:700">${m.pair}</td><td>${priceStr}</td><td class="small">${m.change}</td><td class="small">${kesStr}</td>`;
+      marketsTbody.appendChild(tr);
+    });
+
+    // fake txs
+    const txs = [
+      {time:'10:12',desc:'Received USDT (TRC20)',amount:'+2000 USDT'},
+      {time:'09:34',desc:'Sent BTC',amount:'-0.005 BTC'},
+      {time:'Yesterday',desc:'Converted USD → USDT',amount:'+1000 USDT'},
+    ];
+    const txList = document.getElementById('txList');
+    txs.forEach(t=>{
+      const el = document.createElement('div');
+      el.style.padding='8px 0';
+      el.innerHTML = `<div style="display:flex;justify-content:space-between"><div><div style=\"font-weight:700\">${t.desc}</div><div class=\"small\">${t.time}</div></div><div style=\"text-align:right\">${t.amount}</div></div>`;
+      txList.appendChild(el);
+    });
+
+    // copy address
+    function copyAddr(id){
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(()=>{alert('Address copied');}).catch(()=>{alert('Copy failed');});
+    }
+
+    // fake send modal
+    function showSendModal(symbol,network){
+      const amt = prompt('Send how much ' + symbol + ' (simulated)?');
+      if(amt){
+        alert('Simulated: Sending ' + amt + ' ' + symbol + ' on ' + network + '.\nTransaction added to history.');
+        // append to txs
+        const el = document.createElement('div');
+        el.style.padding='8px 0';
+        el.innerHTML = `<div style="display:flex;justify-content:space-between"><div><div style=\"font-weight:700\">Sent ${symbol} (sim)</div><div class=\"small\">Just now</div></div><div style=\"text-align:right\">-${amt} ${symbol}</div></div>`;
+        document.getElementById('txList').prepend(el);
+      }
+    }
+
+    // generate fake addresses
+    function generateAddress(){
+      const net = document.getElementById('networks').value;
+      const label = document.getElementById('newAddrName').value || 'Wallet-'+Math.floor(Math.random()*900+100);
+      // create a pseudo-realistic address string
+      const addr = (net.includes('ERC')? '0x' + [...Array(40)].map(()=>Math.floor(Math.random()*16).toString(16)).join('') :
+                    net.includes('TRC')? 'T' + [...Array(33)].map(()=>Math.floor(Math.random()*36).toString(36)).join('').toUpperCase() :
+                    net.includes('BEP')? 'bnb' + Math.random().toString(36).slice(2,12) :
+                    'SoL' + Math.random().toString(36).slice(2,16));
+      const container = document.createElement('div');
+      container.className='mini-panel';
+      container.style.marginTop='8px';
+      container.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><div style=\"font-weight:700\">${label}</div><div class=\"small\">${net}</div></div><div><div class=\"addr\" id=\"addr-${addr.slice(0,8)}\">${addr}</div><div style=\"margin-top:8px;display:flex;gap:8px\"><button class=\"btn ghost\" onclick=\"copyAddr('addr-${addr.slice(0,8)}')\">Copy</button><button class=\"btn ghost\" onclick=\"showSendModal('${label}','${net}')\">Send</button></div></div></div>`;
+      document.getElementById('generatedList').prepend(container);
+      // add a tiny QR
+      const qr = makeFakeQR(addr);
+      container.querySelector('.addr').insertAdjacentHTML('afterend', '<div style="margin-top:8px">'+qr+'</div>');
+    }
+
+    function makeFakeQR(text){
+      // very simple pseudo-QR SVG (decorative, not real scannable)
+      const seed = text.split('').reduce((s,c)=>s+c.charCodeAt(0),0);
+      let svg = '<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">';
+      svg += '<rect width="100" height="100" fill="#fff" rx="8"/>';
+      for(let x=0;x<10;x++){
+        for(let y=0;y<10;y++){
+          const v = ((x*13 + y*7 + seed) % 4)==0;
+          if(v) svg += `<rect x="${x*10+4}" y="${y*10+4}" width="6" height="6" fill="#000"/>`;
+        }
+      }
+      svg += '</svg>';
+      return svg;
+    }
+
+    // initial fake QR for USDT
+    document.getElementById('qrUSDT').innerHTML = makeFakeQR('TRXf1Xg3YbGeneratedAddress0x9a3f');
+
+    // visibility toggle
+    let hidden=false;
+    document.getElementById('toggleVisibility').addEventListener('click',()=>{
+      hidden = !hidden;
+      if(hidden){ document.getElementById('usdBalance').textContent = '••••••'; document.getElementById('kesBalance').textContent='••••••'; document.getElementById('toggleVisibility').textContent='Show'; }
+      else{ document.getElementById('usdBalance').textContent = '$' + USER_USD_BALANCE.toLocaleString(undefined,{minimumFractionDigits:2}); document.getElementById('kesBalance').textContent = 'KES ' + (USER_USD_BALANCE*USD_TO_KES).toLocaleString(undefined,{maximumFractionDigits:2}); document.getElementById('toggleVisibility').textContent='Hide'; }
+    });
+
+    // simple trade simulation
+    document.getElementById('btnTrade').addEventListener('click',()=>{
+      const amt = document.getElementById('tradeAmount').value;
+      if(!amt) return alert('Enter USD amount');
+      alert('Simulated order: Buy BTC with $' + amt + ' (demo)');
+    });
+
+    function openWallet(sym){
+      alert('Opening simulated wallet: ' + sym);
+    }
+
+    // copy on click
+    function copy(text){ navigator.clipboard.writeText(text).then(()=>alert('copied')) }
+
+  </script>
+</body>
+</html>
